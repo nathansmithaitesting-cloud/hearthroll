@@ -1,0 +1,146 @@
+/* Hearthroll tables. All text is original to Hearthroll. */
+window.HR_DATA = {
+  givenNames: [
+    "Abel", "Brannoc", "Corra", "Dellis", "Elowen", "Fennick", "Garreth", "Hesper", "Ilsa", "Joran",
+    "Kestrel", "Lunna", "Marrow", "Nessa", "Oswin", "Pell", "Quilla", "Rourke", "Sabine", "Tobin",
+    "Ulla", "Vance", "Wren", "Yorrick", "Zinnia", "Aldra", "Bexley", "Caspian", "Dorrit", "Emberly",
+    "Fosca", "Gideon", "Hallie", "Ivo", "Jessamy", "Korin", "Lark", "Maddox", "Niamh", "Orla",
+    "Perrin", "Rosalind", "Silas", "Tamsin", "Ulric", "Verity", "Wystan", "Ysolde", "Brigid", "Cormac"
+  ],
+  surnames: [
+    "Ashgrove", "Barleyfield", "Copperkettle", "Dunmore", "Emberwick", "Fallowmere", "Greystock", "Hollowell", "Ironsong", "Juniperhill",
+    "Kettleburn", "Longstride", "Mossbank", "Nettlefold", "Oakhewn", "Pennywhistle", "Quarrystone", "Redbarrow", "Saltmarsh", "Thistledown",
+    "Underbough", "Valewright", "Wickerby", "Yarrowmoor", "Brightwater", "Cindermane", "Deepdelve", "Fernsby", "Goldhearth", "Hartwell",
+    "Inkwater", "Knotwood", "Larkspur", "Millbrook", "Northgale", "Oldcastle", "Pipestem", "Rookwood", "Stonebridge", "Tallowmere",
+    "Wintersby", "Ambergast", "Blackthorn", "Candlewick", "Driftwood"
+  ],
+  ancestries: [
+    "Human", "Elf", "Dwarf", "Halfling", "Gnome", "Half-elf", "Half-orc", "Orc", "Tiefling", "Goblin",
+    "Dragon-blooded", "Firbolg", "Tortle", "Kenku", "Lizardfolk", "Hobgoblin"
+  ],
+  tavernAdjectives: [
+    "Drowsy", "Gilded", "Crooked", "Merry", "Rusty", "Wandering", "Laughing", "Sleeping", "Broken", "Golden",
+    "Silver", "Salty", "Hungry", "Lucky", "Muddy", "Red", "Howling", "Prancing", "Tipsy", "Copper",
+    "Velvet", "Thirsty", "Burnt", "Gentle", "Leaky", "Stubborn", "Weeping", "Patient", "Lost", "Clever",
+    "Bashful", "Restless", "Frosted", "Honest", "Hollow", "Painted", "Quiet", "Smoky", "Three-Legged", "Whistling"
+  ],
+  tavernNouns: [
+    "Griffin", "Kettle", "Lantern", "Badger", "Anchor", "Goose", "Hound", "Barrel", "Stag", "Mermaid",
+    "Wyvern", "Tankard", "Crow", "Pony", "Owl", "Hearth", "Mule", "Boar", "Candle", "Fiddle",
+    "Otter", "Ram", "Toad", "Bell", "Harp", "Pig", "Hen", "Dragon", "Hare", "Knight",
+    "Moon", "Oak", "Fox", "Bear", "Wheel", "Lamb", "Gryphon", "Cauldron", "Sparrow", "Raven"
+  ],
+  tavernPatterns: ["The {adj} {noun}", "The {noun} & {noun2}", "{surname}'s {noun}", "The {adj} {noun}", "The {noun}'s Rest", "The {adj} {noun} Inn"],
+  tavernVibes: [
+    "Low beams, sawdust floor, and a fire that never quite goes out.",
+    "Loud, crowded, and smelling of roast onions and wet wool.",
+    "Quiet and candlelit, with booths built for whispering.",
+    "A converted chapel; the bar stands where the altar used to be.",
+    "A barge moored on the river that sways when it gets busy.",
+    "Half the tables are barrels and the other half are bets in progress.",
+    "Every wall is covered in nailed-up wanted posters, some decades old.",
+    "Built into a hillside; the back rooms are cool, dark caves.",
+    "Fancy upstairs, rough downstairs, and the staff pretend not to notice either.",
+    "A resident bard plays the same three songs, very well.",
+    "Patrons carve their names into the bar; the oldest is unreadable.",
+    "There is a mounted monster head over the hearth that nobody can identify.",
+    "Mismatched chairs salvaged from a dozen shipwrecks.",
+    "A greenhouse annex where the owner grows her own herbs and hops.",
+    "Plain, clean, and run like a soldier's barracks."
+  ],
+  traits: [
+    "Laughs a beat too late at every joke", "Hums old sea shanties while working", "Counts coins twice, then a third time",
+    "Never sits with their back to a door", "Speaks in a slow, careful whisper", "Remembers every face, forgets every name",
+    "Calls everyone 'friend' with a hint of menace", "Polishes the same mug during every conversation", "Quotes proverbs that don't quite fit",
+    "Wears a different hat every day", "Has a pet ferret that steals small things", "Answers questions with questions",
+    "Is openly bored by adventurers' stories", "Cries easily at sad songs", "Taps a ring nervously on any hard surface",
+    "Insists on shaking hands with everyone", "Keeps a tally of debts on the wall in chalk", "Is extremely superstitious about salt",
+    "Gossips constantly but swears they never do", "Talks to the fire as if it can hear", "Has an impressive, unexplained scar",
+    "Speaks four languages, badly", "Is unfailingly polite even when furious", "Bites their thumbnail when lying",
+    "Never drinks what they serve", "Collects odd buttons from customers", "Has a booming laugh that rattles the shutters",
+    "Is distracted by birds every time", "Smells faintly of lavender and smoke", "Bargains over everything, even gifts",
+    "Sings badly and with total confidence", "Refers to themselves in the third person when tired", "Keeps a dagger in each boot",
+    "Is always eating something", "Wears spectacles with no glass in them"
+  ],
+  motives: [
+    "Wants to pay off a debt to a dangerous lender", "Hopes to find a missing sibling", "Is saving coin to buy a ship",
+    "Wants revenge on a rival business", "Hopes to be remembered in a song", "Needs a rare herb to cure a sick child",
+    "Wants the town guard to leave them alone", "Is trying to win back a former partner", "Wants to retire somewhere warm",
+    "Is quietly recruiting for a cause", "Wants to prove a family legend is true", "Hopes to sell a strange heirloom",
+    "Wants protection from someone they wronged", "Is looking for an apprentice to inherit everything", "Wants to map the old tunnels under town",
+    "Needs a trustworthy courier", "Wants to become a member of the town council", "Is collecting stories about a vanished village",
+    "Hopes to break a curse on their bloodline", "Wants to expose a corrupt official", "Is trying to win a bet made years ago",
+    "Wants to keep an old promise to a dead friend", "Hopes to open a second, grander establishment", "Wants their name cleared of an old crime",
+    "Is trying to find a buyer for stolen goods", "Wants to learn real magic, not tricks", "Needs to get out of town quietly",
+    "Wants to reunite a scattered adventuring party", "Is hunting the beast that took their leg", "Wants a peaceful, boring life, finally",
+    "Hopes to marry into a noble family", "Wants to find out who keeps leaving gifts at their door"
+  ],
+  secrets: [
+    "Is a retired thief who still has the old guild's mark", "Owes the local crime boss a single, terrible favor",
+    "Has a hidden cellar no one else knows about", "Was once married to a famous villain", "Is secretly nobility in hiding",
+    "Has been watering down the expensive wine for years", "Can hear the dead whisper on stormy nights", "Is a spy for a neighboring baron",
+    "Hid a treasure map inside the tavern's sign", "Accidentally caused the fire that burned the old mill", "Is cursed to never leave the town",
+    "Keeps a captive imp in a jar behind the bar", "Forged the deed to the building", "Knows the true identity of the town's hero, and it's a lie",
+    "Has a twin who is wanted for murder", "Is slowly turning into something not quite human", "Was paid to poison a guest and didn't, yet",
+    "Is the anonymous author of a scandalous pamphlet", "Lost the deed to the building in a card game", "Smuggles goods through a tunnel to the river",
+    "Is a druid in disguise watching over the forest", "Buried a body in the herb garden years ago", "Writes letters to a dragon, who writes back",
+    "Is living under a dead friend's name", "Is deeply in love with a regular who doesn't know", "Has a magic ring they're terrified to take off",
+    "Was once a famous adventurer who fled a battle", "Knows where the missing tax collector went", "Is paid to report on every stranger in town",
+    "Can't read, and hides it carefully", "Stole the recipe for the house ale from a monastery", "Has a child in a faraway city no one knows about"
+  ],
+  dishes: [
+    ["Mutton stew with barley", 3, 6], ["Fresh bread and salted butter", 1, 3], ["Roast goose with apple stuffing", 15, 40],
+    ["Fried river trout", 5, 10], ["Mushroom and leek pie", 4, 8], ["Spiced lentil porridge", 2, 4],
+    ["Venison sausages with mustard", 8, 15], ["Honeyed parsnips", 2, 5], ["Cheese wheel slice and pickled onions", 3, 6],
+    ["Boar ribs glazed in dark ale", 12, 25], ["Eel pie (an acquired taste)", 4, 7], ["Turnip mash with crackling", 2, 4],
+    ["Smoked ham hock and beans", 6, 12], ["Pepper crab from the coast", 20, 50], ["Hard-boiled eggs, three for", 1, 2],
+    ["Onion soup with a cheese crust", 3, 6], ["Pigeon pie", 5, 9], ["Fried dough with berry jam", 2, 4],
+    ["Herb-roasted chicken, half", 8, 14], ["Blood pudding and fried apple", 4, 7], ["Pickled herring on rye", 3, 5],
+    ["Hunter's plate: cold meats and cheese", 10, 20], ["Pumpkin and sage dumplings", 4, 8], ["Griddle cakes with honey", 2, 4],
+    ["Beef and mushroom pudding", 7, 13], ["Oyster stew", 9, 18], ["Baked apples with cream", 2, 5],
+    ["Dwarven stone-baked flatbread", 3, 6], ["Elven moonberry tart", 25, 60], ["Mystery meat skewer (don't ask)", 1, 3],
+    ["Lamb shank with rosemary", 12, 22], ["Cabbage rolls stuffed with rice", 3, 6]
+  ],
+  drinks: [
+    ["House ale, mug", 2, 5], ["Dark stout, mug", 3, 6], ["Cheap wine, pitcher", 10, 25], ["Fine red wine, bottle", 80, 200],
+    ["Honey mead, cup", 4, 8], ["Apple cider, mug", 2, 4], ["Pear brandy, glass", 15, 30], ["Mulled wine with cloves", 5, 10],
+    ["Goat's milk, warm", 1, 2], ["Dwarven fire whiskey, shot", 20, 50], ["Mint and nettle tea", 1, 2], ["Blackberry wine, cup", 5, 9],
+    ["Sailor's rum, tot", 6, 12], ["Halfling summer ale, mug", 3, 6], ["Elderflower cordial", 2, 4], ["Bog-water lager (it's fine)", 1, 3]
+  ],
+  rumors: [
+    "A merchant caravan vanished on the north road, but their horses came home alone.",
+    "The old well in the square sings at midnight if you drop a silver coin in it.",
+    "Someone has been buying every candle in town, and no one knows why.",
+    "The miller's new apprentice doesn't eat, sleep, or cast a shadow.",
+    "A dragon's tooth the size of a door was dug up in a farmer's field.",
+    "The lord's tax collector hasn't been seen since he visited the hill monastery.",
+    "Wolves have been walking on two legs near the eastern woods.",
+    "The river has been running backwards for an hour every dawn.",
+    "A sealed tomb under the chapel was found open, from the inside.",
+    "The blacksmith is forging weapons at night for buyers who pay in old coins.",
+    "A traveling circus left town but one wagon stayed, and it's locked.",
+    "Children keep finding tiny doors in tree roots that weren't there before.",
+    "The lighthouse keeper swears a ship with black sails anchors every new moon.",
+    "A noble is offering a fortune for anyone who can find her lost cat, which may be a wizard.",
+    "The graveyard has one more headstone every morning, all with the same name.",
+    "Goblins are trading fair prices at the crossroads, and it's making people nervous.",
+    "Someone cleared out the bandit camp in the hills, and nobody's claimed the reward.",
+    "A sleeping giant is the hill that everyone thinks is just a hill.",
+    "The town's founding statue turned its head overnight.",
+    "Bees from the abbey hives are making honey that gives people visions.",
+    "An old map in the town hall shows a road that doesn't exist anymore.",
+    "The ferryman refuses to cross after dark, and won't say why.",
+    "A stranger paid for a room with a gem that turned into a pebble the next day.",
+    "The mine reopened, but the miners only work at night now.",
+    "There's a duel at dawn between two people who've never met.",
+    "Fish in the lake have started glowing faintly blue.",
+    "Someone keeps leaving flowers on the grave of a person who's still alive.",
+    "The baker's bread rises even when she forgets the yeast.",
+    "A bounty notice went up for a criminal whose face matches the town mayor.",
+    "The old witch at the edge of town just put up a 'Help Wanted' sign.",
+    "Every dog in town barked at the same moment last night, then went silent.",
+    "A shipment of wine arrived addressed to someone who died a century ago.",
+    "Strange lights hover over the marsh, and they spell out letters.",
+    "The guild of cartographers is quietly hiring guards for an expedition."
+  ]
+};
