@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearthroll Tables: Printable Tavern &amp; NPC Roll Tables</title>
+<meta name="description" content="Every Hearthroll roll table on one printable page: names, ancestries, traits, motives, secrets, tavern names, menus with prices and rumors. For 5e and other fantasy TTRPGs.">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tables-intro { color: var(--muted); }
+  .rt { margin: 28px 0; break-inside: avoid-page; }
+  .rt h2 { font-size: 1.25rem; margin: 0 0 .2em; }
+  .rt .die { color: var(--muted); font-size: .85rem; margin: 0 0 .6em; }
+  .rt ol { margin: 0; padding-left: 2.4em; columns: 2 260px; column-gap: 2em; }
+  .rt li { break-inside: avoid; margin-bottom: .2em; }
+  .rt .price { color: var(--muted); white-space: nowrap; }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+  @media print {
+    .toolbar, .site-footer { display: none !important; }
+    .site-header { display: block !important; padding: 0; }
+    .site-header .lede { color: #000; }
+    .rt h2, .rt .die, .rt .price, .brand { color: #000; }
+    .rt ol { columns: 2; font-size: 10.5pt; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <p class="brand">Hearthroll</p>
+  <h1>All Hearthroll Roll Tables</h1>
+  <p class="lede tables-intro">Every table the generator uses, on one page. Roll the die shown, or just pick one you like. For 5e and other fantasy TTRPGs.</p>
+  <div class="toolbar">
+    <a href="./">&larr; Back to the generator</a>
+    <button type="button" id="print-tables">Print these tables</button>
+  </div>
+</header>
+
+<main id="tables"></main>
+
+<footer class="site-footer">
+  <p>All tables are original writing by Hearthroll. Unofficial and not affiliated with or endorsed by Wizards of the Coast.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="loot.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.HR_DATA;
+  var L = window.HR_LOOT || {};
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function cp(n) {
+    var gp = Math.floor(n / 100), sp = Math.floor((n % 100) / 10), c = n % 10, p = [];
+    if (gp) p.push(gp + " gp"); if (sp) p.push(sp + " sp"); if (c) p.push(c + " cp");
+    return p.join(" ") || "free";
+  }
+  function die(n) {
+    var dice = [4, 6, 8, 10, 12, 20, 100];
+    for (var i = 0; i < dice.length; i++) if (dice[i] === n) return "Roll d" + n;
+    return n + " entries";
+  }
+  var sections = [
+    ["Tavern adjectives", D.tavernAdjectives], ["Tavern nouns", D.tavernNouns],
+    ["Tavern atmosphere", D.tavernVibes], ["First names", D.givenNames], ["Family names", D.surnames],
+    ["Ancestries", D.ancestries], ["NPC traits", D.traits], ["NPC motives", D.motives], ["NPC secrets", D.secrets],
+    ["Dishes", D.dishes, true], ["Drinks", D.drinks, true], ["Rumors", D.rumors]
+  ];
+  if (L.containers) {
+    sections.push(["Loot: containers", L.containers], ["Loot: trinkets", L.trinkets],
+      ["Loot: valuables", L.valuables, true], ["Loot: curious items", L.curios]);
+  }
+  var html = "";
+  sections.forEach(function (s) {
+    var list = s[1];
+    if (!list || !list.length) return;
+    html += '<section class="rt"><h2>' + esc(s[0]) + '</h2><p class="die">' + die(list.length) + "</p><ol>" +
+      list.map(function (x) {
+        if (s[2]) return "<li>" + esc(x[0]) + ' <span class="price">(' + cp(x[1]) + "&ndash;" + cp(x[2]) + ")</span></li>";
+        return "<li>" + esc(x) + "</li>";
+      }).join("") + "</ol></section>";
+  });
+  document.getElementById("tables").innerHTML = html;
+  document.getElementById("print-tables").addEventListener("click", function () { window.print(); });
+})();
+</script>
+</body>
+</html>

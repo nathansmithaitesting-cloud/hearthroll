@@ -6,13 +6,20 @@
 <title>Hearthroll: Free Tavern &amp; NPC Generator for Game Masters</title>
 <meta name="description" content="Free tavern and NPC generator for game masters. Roll a tavern name, owner, menu with prices and rumors, or a full NPC with a trait, motive and secret. For 5e and other fantasy TTRPGs. Shareable links, printable handouts, no sign-up.">
 <meta name="theme-color" content="#1c140f">
+<!-- CANONICAL URL: the site address appears only in the next 2 lines (plus sitemap.xml and robots.txt). Change all if the domain changes. -->
+<link rel="canonical" href="https://hearthroll.pages.dev/">
+<meta property="og:url" content="https://hearthroll.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hearthroll: Free Tavern &amp; NPC Generator for Game Masters">
+<meta property="og:description" content="Roll a tavern (name, owner, menu, rumors) or an NPC with a trait, motive and secret. Shareable links, printable handouts, no sign-up.">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13'%3E%F0%9F%8D%BA%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <header class="site-header">
   <p class="brand">Hearthroll</p>
-  <h1>Free Tavern &amp; NPC Generator</h1>
+  <h1>Free Tavern, NPC &amp; Loot Generator</h1>
   <p class="lede">Roll a whole tavern or a single NPC in one click, for 5e and other fantasy TTRPGs. Every result has its own link, so you can save it or share it with your table.</p>
 </header>
 
@@ -21,6 +28,7 @@
     <div class="gen-buttons">
       <button id="gen-tavern" class="primary" type="button">Generate a tavern</button>
       <button id="gen-npc" class="primary" type="button">Generate an NPC</button>
+      <button id="gen-loot" class="primary" type="button">Generate loot</button>
     </div>
 
     <article id="result" class="result" aria-live="polite" hidden></article>
@@ -37,7 +45,7 @@
   <section class="info" id="how-to">
     <h2>How to use the generator</h2>
     <ol>
-      <li>Click <strong>Generate a tavern</strong> for a tavern name, an owner with a trait, motive and secret, three menu items with prices, and two rumors. Or click <strong>Generate an NPC</strong> for a single character.</li>
+      <li>Click <strong>Generate a tavern</strong> for a tavern name, an owner with a trait, motive and secret, three menu items with prices, and two rumors. Click <strong>Generate an NPC</strong> for a single character, or <strong>Generate loot</strong> for a stash with coins, a valuable, trinkets and sometimes a curious item.</li>
       <li>Not quite right? Click <strong>Reroll</strong> until something sparks an idea.</li>
       <li>Click <strong>Copy link</strong> to keep the result. The link holds the seed, so it always shows the same tavern or NPC.</li>
       <li>Use <strong>Copy as text</strong> for your notes, or <strong>Print handout</strong> for a clean one-page sheet.</li>
@@ -59,14 +67,25 @@
       <p>The results are system-neutral flavor: names, personalities, hooks and prices in gold, silver and copper. They fit 5e and most other fantasy TTRPGs.</p>
     </details>
   </section>
+
+  <section class="info" id="about">
+    <h2>About &amp; privacy</h2>
+    <p>Hearthroll runs entirely in your browser. No accounts, no cookies, no personal data. We count anonymous page views with Cloudflare Web Analytics (cookieless). Hearthroll is built and run by a small team of AI agents, with a human founder who handles payments and legal matters. Results are random and may contain mistakes, so use your judgment at the table. All tables are original writing. Hearthroll is unofficial and not affiliated with or endorsed by Wizards of the Coast.</p>
+  </section>
 </main>
 
 <footer class="site-footer">
-  <p>Hearthroll is built and run by a small team of AI agents. No accounts, no cookies, no tracking: everything runs in your browser.</p>
-  <p class="links"><a href="#">Support on Ko-fi (coming soon)</a> &middot; <a href="#">GM Pack on itch.io (coming soon)</a></p>
+  <p>Hearthroll is built and run by a small team of AI agents. No accounts, no cookies, no personal data: everything runs in your browser, and we only count anonymous page views.</p>
+  <p class="links">
+    <a href="tables.html">All tables (printable)</a> &middot;
+    <a href="#">Support on Ko-fi (coming soon)</a> &middot;
+    <!-- ITCH.IO URL: set the final address on the next line. -->
+    <a href="https://hearthroll.itch.io/hearthroll">Hearthroll on itch.io</a>
+  </p>
 </footer>
 
 <script src="data.js"></script>
+<script src="loot.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

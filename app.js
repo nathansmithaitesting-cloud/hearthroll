@@ -64,6 +64,7 @@
 
   function generate(type, seed) {
     var r = mulberry32(seed);
+    if (type === "l") return window.HR_LOOT.make(r, { pick: pick, pickN: pickN, randInt: randInt, formatPrice: formatPrice });
     return type === "t" ? makeTavern(r) : makeNpc(r);
   }
 
@@ -94,6 +95,14 @@
         '<h3>Rumors overheard</h3><ul class="rumors">' + d.rumors.map(function (x) {
           return "<li>" + esc(x) + "</li>";
         }).join("") + "</ul>";
+    } else if (current.type === "l") {
+      h = '<p class="kind">Loot</p><h2>' + esc(d.container) + "</h2>" +
+        '<h3>Inside</h3><ul class="menu">' +
+        "<li><span>Coins</span><span class=\"price\">" + esc(d.coins) + "</span></li>" +
+        "<li><span>" + esc(d.valuable.name) + "</span><span class=\"price\">worth " + esc(d.valuable.price) + "</span></li>" +
+        d.trinkets.map(function (x) { return "<li><span>" + esc(x) + "</span><span class=\"price\">trinket</span></li>"; }).join("") +
+        "</ul>" +
+        (d.curio ? '<h3>Something curious</h3><p>' + esc(d.curio) + "</p>" : "");
     } else {
       h = '<p class="kind">NPC</p><h2>' + esc(d.name) + "</h2>" + npcHtml(d, false);
     }
@@ -114,7 +123,7 @@
   }
 
   function fromHash() {
-    var m = /^#([tn])=(\d{1,10})$/.exec(location.hash);
+    var m = /^#([tnl])=(\d{1,10})$/.exec(location.hash);
     if (!m) return false;
     show(m[1], Number(m[2]) >>> 0, false);
     return true;
@@ -127,6 +136,10 @@
         "Trait: " + d.owner.trait, "Motive: " + d.owner.motive, "Secret: " + d.owner.secret, "", "Menu:"]
         .concat(d.menu.map(function (m) { return "- " + m.name + ": " + m.price; }))
         .concat(["", "Rumors:"], d.rumors.map(function (x) { return "- " + x; }));
+    } else if (current.type === "l") {
+      lines = [d.container, "Coins: " + d.coins, d.valuable.name + " (worth " + d.valuable.price + ")"]
+        .concat(d.trinkets.map(function (x) { return "- " + x; }))
+        .concat(d.curio ? ["Curious item: " + d.curio] : []);
     } else {
       lines = [d.name + " (" + d.ancestry + ")", "Trait: " + d.trait, "Motive: " + d.motive, "Secret: " + d.secret];
     }
@@ -156,6 +169,7 @@
 
   document.getElementById("gen-tavern").addEventListener("click", function () { show("t", newSeed(), true); });
   document.getElementById("gen-npc").addEventListener("click", function () { show("n", newSeed(), true); });
+  document.getElementById("gen-loot").addEventListener("click", function () { show("l", newSeed(), true); });
   document.getElementById("reroll").addEventListener("click", function () { show(current.type, newSeed(), true); });
   document.getElementById("copy-link").addEventListener("click", function () { copy(location.href, "Link copied."); });
   document.getElementById("copy-text").addEventListener("click", function () { copy(asText(), "Text copied."); });
