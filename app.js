@@ -64,6 +64,7 @@
 
   function generate(type, seed) {
     var r = mulberry32(seed);
+    if (type === "e") return window.HR_ENC.make(r, { pick: pick });
     if (type === "l") return window.HR_LOOT.make(r, { pick: pick, pickN: pickN, randInt: randInt, formatPrice: formatPrice });
     return type === "t" ? makeTavern(r) : makeNpc(r);
   }
@@ -95,6 +96,8 @@
         '<h3>Rumors overheard</h3><ul class="rumors">' + d.rumors.map(function (x) {
           return "<li>" + esc(x) + "</li>";
         }).join("") + "</ul>";
+    } else if (current.type === "e") {
+      h = window.HR_ENC.html(d, esc);
     } else if (current.type === "l") {
       h = '<p class="kind">Loot</p><h2>' + esc(d.container) + "</h2>" +
         '<h3>Inside</h3><ul class="menu">' +
@@ -123,7 +126,7 @@
   }
 
   function fromHash() {
-    var m = /^#([tnl])=(\d{1,10})$/.exec(location.hash);
+    var m = /^#([tnle])=(\d{1,10})$/.exec(location.hash);
     if (!m) return false;
     show(m[1], Number(m[2]) >>> 0, false);
     return true;
@@ -136,6 +139,8 @@
         "Trait: " + d.owner.trait, "Motive: " + d.owner.motive, "Secret: " + d.owner.secret, "", "Menu:"]
         .concat(d.menu.map(function (m) { return "- " + m.name + ": " + m.price; }))
         .concat(["", "Rumors:"], d.rumors.map(function (x) { return "- " + x; }));
+    } else if (current.type === "e") {
+      lines = [window.HR_ENC.text(d)];
     } else if (current.type === "l") {
       lines = [d.container, "Coins: " + d.coins, d.valuable.name + " (worth " + d.valuable.price + ")"]
         .concat(d.trinkets.map(function (x) { return "- " + x; }))
@@ -170,6 +175,7 @@
   document.getElementById("gen-tavern").addEventListener("click", function () { show("t", newSeed(), true); });
   document.getElementById("gen-npc").addEventListener("click", function () { show("n", newSeed(), true); });
   document.getElementById("gen-loot").addEventListener("click", function () { show("l", newSeed(), true); });
+  document.getElementById("gen-enc").addEventListener("click", function () { show("e", newSeed(), true); });
   document.getElementById("reroll").addEventListener("click", function () { show(current.type, newSeed(), true); });
   document.getElementById("copy-link").addEventListener("click", function () { copy(location.href, "Link copied."); });
   document.getElementById("copy-text").addEventListener("click", function () { copy(asText(), "Text copied."); });
