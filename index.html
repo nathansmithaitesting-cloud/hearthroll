@@ -19,7 +19,7 @@
 <body>
 <header class="site-header">
   <p class="brand">Hearthroll</p>
-  <h1>Free Tavern, NPC &amp; Loot Generator</h1>
+  <h1>Free Tavern, NPC, Loot &amp; Encounter Generator</h1>
   <p class="lede">Roll a whole tavern or a single NPC in one click, for 5e and other fantasy TTRPGs. Every result has its own link, so you can save it or share it with your table.</p>
 </header>
 
@@ -29,6 +29,7 @@
       <button id="gen-tavern" class="primary" type="button">Generate a tavern</button>
       <button id="gen-npc" class="primary" type="button">Generate an NPC</button>
       <button id="gen-loot" class="primary" type="button">Generate loot</button>
+      <button id="gen-enc" class="primary" type="button">Generate an encounter</button>
     </div>
 
     <article id="result" class="result" aria-live="polite" hidden></article>
@@ -45,7 +46,7 @@
   <section class="info" id="how-to">
     <h2>How to use the generator</h2>
     <ol>
-      <li>Click <strong>Generate a tavern</strong> for a tavern name, an owner with a trait, motive and secret, three menu items with prices, and two rumors. Click <strong>Generate an NPC</strong> for a single character, or <strong>Generate loot</strong> for a stash with coins, a valuable, trinkets and sometimes a curious item.</li>
+      <li>Click <strong>Generate a tavern</strong> for a tavern name, an owner with a trait, motive and secret, three menu items with prices, and two rumors. Click <strong>Generate an NPC</strong> for a single character,, <strong>Generate loot</strong> for a stash with coins, a valuable, trinkets and sometimes a curious item, or <strong>Generate an encounter</strong> for a place, foes, what they want, a twist and a way out without a fight.</li>
       <li>Not quite right? Click <strong>Reroll</strong> until something sparks an idea.</li>
       <li>Click <strong>Copy link</strong> to keep the result. The link holds the seed, so it always shows the same tavern or NPC.</li>
       <li>Use <strong>Copy as text</strong> for your notes, or <strong>Print handout</strong> for a clean one-page sheet.</li>
@@ -86,6 +87,7 @@
 
 <script src="data.js"></script>
 <script src="loot.js"></script>
+<script src="encounter.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
