@@ -62,7 +62,15 @@
     return { name: name, vibe: vibe, owner: owner, menu: items, rumors: pickN(r, D.rumors, 2) };
   }
 
+  // Full scene: tavern uses the seed itself (so #s=N shows the same tavern as #t=N), the rest use seed+1..3.
+  var SCENE = ["t", "n", "l", "e"];
+
   function generate(type, seed) {
+    if (type === "s") {
+      var s = {};
+      SCENE.forEach(function (p, i) { s[p] = generate(p, (seed + i) >>> 0); });
+      return s;
+    }
     var r = mulberry32(seed);
     if (type === "e") return window.HR_ENC.make(r, { pick: pick });
     if (type === "l") return window.HR_LOOT.make(r, { pick: pick, pickN: pickN, randInt: randInt, formatPrice: formatPrice });
@@ -84,9 +92,9 @@
       '<dt>Secret</dt><dd class="secret">' + esc(n.secret) + "</dd></dl>";
   }
 
-  function render() {
-    var d = current.data, h;
-    if (current.type === "t") {
+  function partHtml(type, d) {
+    var h;
+    if (type === "t") {
       h = '<p class="kind">Tavern</p><h2>' + esc(d.name) + "</h2>" +
         '<p class="vibe">' + esc(d.vibe) + "</p>" +
         "<h3>Owner: " + esc(d.owner.name) + "</h3>" + npcHtml(d.owner, false) +
@@ -96,9 +104,9 @@
         '<h3>Rumors overheard</h3><ul class="rumors">' + d.rumors.map(function (x) {
           return "<li>" + esc(x) + "</li>";
         }).join("") + "</ul>";
-    } else if (current.type === "e") {
+    } else if (type === "e") {
       h = window.HR_ENC.html(d, esc);
-    } else if (current.type === "l") {
+    } else if (type === "l") {
       h = '<p class="kind">Loot</p><h2>' + esc(d.container) + "</h2>" +
         '<h3>Inside</h3><ul class="menu">' +
         "<li><span>Coins</span><span class=\"price\">" + esc(d.coins) + "</span></li>" +
@@ -108,6 +116,18 @@
         (d.curio ? '<h3>Something curious</h3><p>' + esc(d.curio) + "</p>" : "");
     } else {
       h = '<p class="kind">NPC</p><h2>' + esc(d.name) + "</h2>" + npcHtml(d, false);
+    }
+    return h;
+  }
+
+  function render() {
+    var d = current.data, h;
+    if (current.type === "s") {
+      h = '<p class="kind">Full scene</p>' + SCENE.map(function (p, i) {
+        return (i ? '<hr class="scene-sep">' : "") + partHtml(p, d[p]);
+      }).join("");
+    } else {
+      h = partHtml(current.type, d);
     }
     h += '<p class="seed">Seed ' + current.seed + " &middot; hearthroll</p>";
     out.innerHTML = h;
@@ -126,22 +146,22 @@
   }
 
   function fromHash() {
-    var m = /^#([tnle])=(\d{1,10})$/.exec(location.hash);
+    var m = /^#([tnles])=(\d{1,10})$/.exec(location.hash);
     if (!m) return false;
     show(m[1], Number(m[2]) >>> 0, false);
     return true;
   }
 
-  function asText() {
-    var d = current.data, lines;
-    if (current.type === "t") {
+  function partText(type, d) {
+    var lines;
+    if (type === "t") {
       lines = [d.name, d.vibe, "", "Owner: " + d.owner.name + " (" + d.owner.ancestry + ")",
         "Trait: " + d.owner.trait, "Motive: " + d.owner.motive, "Secret: " + d.owner.secret, "", "Menu:"]
         .concat(d.menu.map(function (m) { return "- " + m.name + ": " + m.price; }))
         .concat(["", "Rumors:"], d.rumors.map(function (x) { return "- " + x; }));
-    } else if (current.type === "e") {
+    } else if (type === "e") {
       lines = [window.HR_ENC.text(d)];
-    } else if (current.type === "l") {
+    } else if (type === "l") {
       lines = [d.container, "Coins: " + d.coins, d.valuable.name + " (worth " + d.valuable.price + ")"]
         .concat(d.trinkets.map(function (x) { return "- " + x; }))
         .concat(d.curio ? ["Curious item: " + d.curio] : []);
@@ -149,6 +169,14 @@
       lines = [d.name + " (" + d.ancestry + ")", "Trait: " + d.trait, "Motive: " + d.motive, "Secret: " + d.secret];
     }
     return lines.join("\n");
+  }
+
+  function asText() {
+    var d = current.data;
+    if (current.type === "s") {
+      return SCENE.map(function (p) { return partText(p, d[p]); }).join("\n\n---\n\n");
+    }
+    return partText(current.type, d);
   }
 
   function flash(msg) {
@@ -176,6 +204,8 @@
   document.getElementById("gen-npc").addEventListener("click", function () { show("n", newSeed(), true); });
   document.getElementById("gen-loot").addEventListener("click", function () { show("l", newSeed(), true); });
   document.getElementById("gen-enc").addEventListener("click", function () { show("e", newSeed(), true); });
+  var genScene = document.getElementById("gen-scene");
+  if (genScene) genScene.addEventListener("click", function () { show("s", newSeed(), true); });
   document.getElementById("reroll").addEventListener("click", function () { show(current.type, newSeed(), true); });
   document.getElementById("copy-link").addEventListener("click", function () { copy(location.href, "Link copied."); });
   document.getElementById("copy-text").addEventListener("click", function () { copy(asText(), "Text copied."); });
