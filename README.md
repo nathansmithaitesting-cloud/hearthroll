@@ -19,6 +19,11 @@ Each result has Copy link, Copy as text and Print handout. `tables.html` is a pr
 - How to run a tavern scene: `tavern-generator-guide.html`
 - How to improvise NPCs: `npc-generator-guide.html`
 - How to run a random encounter: `encounter-generator-guide.html`
+- How to hand out loot: `loot-generator-guide.html`
+
+## Elf name generator
+
+`elf-name-generator.html` (`#f=SEED`): 10 original elf names per roll, each with a house name, an optional epithet and a one-line NPC hook, plus a short naming guide. Example: https://hearthroll.pages.dev/elf-name-generator#f=2026
 
 ## Privacy
 
