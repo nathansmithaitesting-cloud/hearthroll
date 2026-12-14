@@ -12,18 +12,20 @@ Every result is seeded: the seed is in the URL, so the same link always shows th
 - Encounter (`#e=SEED`): place, mood, foes, numbers, motive, twist, a way out without a fight and aftermath. Example: https://hearthroll.pages.dev/#e=42
 - Full scene (`#s=SEED`): tavern, NPC, loot and encounter on one page and one link. Example: https://hearthroll.pages.dev/#s=2026
 
-Each result has Copy link, Copy as text and Print handout. `tables.html` is a printable page with all the tables, for rolling dice by hand.
+Each result has Copy link, Copy as text and Print handout. https://hearthroll.pages.dev/tables is a printable page with all the tables, for rolling dice by hand.
 
 ## GM guides
 
-- How to run a tavern scene: `tavern-generator-guide.html`
-- How to improvise NPCs: `npc-generator-guide.html`
-- How to run a random encounter: `encounter-generator-guide.html`
-- How to hand out loot: `loot-generator-guide.html`
+- How to run a tavern scene: https://hearthroll.pages.dev/tavern-generator-guide
+- How to improvise NPCs: https://hearthroll.pages.dev/npc-generator-guide
+- How to run a random encounter: https://hearthroll.pages.dev/encounter-generator-guide
+- How to hand out loot: https://hearthroll.pages.dev/loot-generator-guide
 
-## Elf name generator
+## Name generators
 
-`elf-name-generator.html` (`#f=SEED`): 10 original elf names per roll, each with a house name, an optional epithet and a one-line NPC hook, plus a short naming guide. Example: https://hearthroll.pages.dev/elf-name-generator#f=2026
+- Elf: https://hearthroll.pages.dev/elf-name-generator (`#f=SEED`): 10 original elf names per roll, each with a house name, an optional epithet and a one-line NPC hook, plus a short naming guide. Example: https://hearthroll.pages.dev/elf-name-generator#f=2026
+- Tiefling: https://hearthroll.pages.dev/tiefling-name-generator (`#g=SEED`): 10 original names per roll (infernal names, virtue names, and infernal names that go by a virtue name), each with a one-line NPC hook, plus a short naming guide. Example: https://hearthroll.pages.dev/tiefling-name-generator#g=2026
+- Fantasy characters: https://hearthroll.pages.dev/fantasy-name-generator (`#c=SEED`): 10 original names per roll, two each for humans, dwarves, halflings, gnomes and orcs, each with a one-line NPC hook, plus a naming-by-ancestry guide. Example: https://hearthroll.pages.dev/fantasy-name-generator#c=2026
 
 ## Privacy
 
