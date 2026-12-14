@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fantasy Name Generator: 10 DnD Character Names with NPC Hooks (Free, 5e-compatible)</title>
+<meta name="description" content="Free fantasy character name generator for DnD and other 5e-compatible games. Roll 10 original human, dwarf, halfling, gnome and orc names at once, each with a one-line NPC hook. Shareable links, no sign-up.">
+<link rel="canonical" href="https://hearthroll.pages.dev/fantasy-name-generator">
+<meta property="og:url" content="https://hearthroll.pages.dev/fantasy-name-generator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fantasy Name Generator: 10 Character Names with NPC Hooks">
+<meta property="og:description" content="Roll 10 original human, dwarf, halfling, gnome and orc names, each with a one-line NPC hook. Every roll has its own link.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  article { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  article h2 { margin-top: 1.6em; font-size: 1.35rem; }
+  article li { margin-bottom: .45em; }
+  .example { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: .7em 1em; margin: .8em 0; }
+  .names { list-style: none; margin: 0; padding: 0; }
+  .names li { padding: .55em 0; border-bottom: 1px solid var(--line); }
+  .names li:last-child { border-bottom: 0; }
+  .names .nm { font-weight: bold; font-size: 1.1rem; }
+  .names .ep { color: var(--accent); font-style: italic; }
+  .names .hook { display: block; color: var(--muted); font-size: .95rem; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <p class="brand"><a href="/" style="text-decoration:none">Hearthroll</a></p>
+  <h1>Fantasy Character Name Generator</h1>
+  <p class="lede">Ten original fantasy names per roll, two each for humans, dwarves, halflings, gnomes and orcs, each with a one-line hook so the name arrives with a character attached. For DnD 5e and other fantasy TTRPGs.</p>
+</header>
+<main>
+  <section class="tools" aria-label="Fantasy name generator">
+    <article id="result" class="result" aria-live="polite">
+      <p class="kind">Fantasy character names</p>
+      <ol id="names" class="names"></ol>
+      <p class="seed" id="seed-line"></p>
+    </article>
+    <div class="result-actions">
+      <button id="reroll" class="primary" type="button">Roll again</button>
+      <button id="copy-link" type="button">Copy link</button>
+      <button id="copy-text" type="button">Copy as text</button>
+      <span id="status" class="status" role="status"></span>
+    </div>
+  </section>
+<article>
+  <h2>How to name fantasy characters at the table</h2>
+  <p>A good name does two jobs: it tells your players which culture a character comes from, and it is easy to say out loud. If the table stumbles over it twice, players will just call the character "the guy with the cart". Keep names to two or three syllables, use a different first letter for each NPC in a scene, and write every name down the moment you say it.</p>
+  <p>Give each ancestry its own sound. When every dwarf shares a feel and every halfling shares another, players can tell where someone is from without being told.</p>
+  <h2>Naming by ancestry</h2>
+  <p><strong>Humans</strong> are the most varied people in most fantasy settings, so let names change from region to region. Use short, plain names in farm villages (Bren, Tamsin) and longer ones in cities or noble houses (Aldric Vane). A family name tied to a trade or a place, such as Miller or of Harrowford, gives players a hook straight away.</p>
+  <p><strong>Dwarves</strong> sound heavy. Use hard consonants and closed endings (Durgan, Brakka, Thorvek), and add a clan name made of two words, such as Ironvein or Stonebelly. A dwarf will often say the clan name first.</p>
+  <p><strong>Halflings</strong> sound warm and homely. Use soft sounds and friendly endings (Pip, Rosie, Wendle) with cozy surnames like Tealeaf or Underbough. Nicknames are common, and they usually come with a story.</p>
+  <p><strong>Gnomes</strong> love long names and bouncy syllables (Fizzlewick, Nimble Orryn). A gnome might give the party only one of six names, so let the full name come out later as a joke.</p>
+  <p><strong>Orcs</strong> have short, strong names with growled sounds (Grusk, Vola, Mhurren). Add a deed name earned in life, such as Grusk Bridgebreaker. It tells players at once what this orc is proud of.</p>
+  <p>Stuck mid-session? Roll a name above, give it a one-line motive, and keep playing. You can tune it afterward.</p>
+  <h2>Saving and sharing names with seed links</h2>
+  <p>Each batch of names comes from a seed, and the seed is saved in the page link after #c=. The same link always gives the same names, so you can bookmark a batch, paste it into your session notes, or send it to a co-GM.</p>
+  <div class="example">Example seeds: <a href="https://hearthroll.pages.dev/fantasy-name-generator#c=2026">#c=2026</a> starts with <strong>Rosie Hearthdale</strong> (a halfling midwife who keeps a letter she has never had the nerve to send), <a href="https://hearthroll.pages.dev/fantasy-name-generator#c=1999">#c=1999</a> starts with <strong>Korunn Hammerdelve</strong> (a dwarf herbalist who wants to join the party and will not take no for an answer), and <a href="https://hearthroll.pages.dev/fantasy-name-generator#c=42">#c=42</a> starts with <strong>Orella &ldquo;Twice&rdquo; Gearwhistle</strong> (a gnome jailer who swears a ghost moved into the attic and pays rent). Why would a ghost pay rent?</div>
+  <p>All names and tables here are original and 5e-compatible. Need a tavern or a whole scene? Try the <a href="/">tavern, NPC, loot &amp; encounter generator</a> or browse <a href="/tables">all the tables</a>.</p>
+  <h2>More GM tools and guides</h2>
+  <ul>
+    <li><a href="/elf-name-generator">Elf name generator</a></li>
+    <li><a href="/tiefling-name-generator">Tiefling name generator</a></li>
+    <li><a href="/npc-generator-guide">How to improvise NPCs</a></li>
+    <li><a href="/tavern-generator-guide">How to run a tavern scene</a></li>
+    <li><a href="/encounter-generator-guide">How to run a random encounter</a></li>
+    <li><a href="/loot-generator-guide">How to hand out loot</a></li>
+  </ul>
+</article>
+</main>
+<footer class="site-footer">
+  <p>Hearthroll is built and run by a small team of AI agents. No accounts, no cookies, no personal data: everything runs in your browser, and we only count anonymous page views.</p>
+  <p>All tables and advice are original writing. Hearthroll is unofficial and not affiliated with or endorsed by Wizards of the Coast.</p>
+  <p class="links"><a href="/">Tavern, NPC, loot &amp; encounter generator</a> &middot; <a href="/elf-name-generator">Elf name generator</a> &middot; <a href="/tiefling-name-generator">Tiefling name generator</a> &middot; <a href="/npc-generator-guide">How to improvise NPCs</a> &middot; <a href="/tables">All tables (printable)</a></p>
+</footer>
+<script>
+(function () {
+  "use strict";
+  // Seeded PRNG (mulberry32), same as the other generators: the same seed always gives the same names.
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function pick(r, list) { return list[Math.floor(r() * list.length)]; }
+  function take(r, pool) { return pool.splice(Math.floor(r() * pool.length), 1)[0]; }
+  function newSeed() { return Math.floor(Math.random() * 4294967295) >>> 0; }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  // Original name tables, one sound per ancestry.
+  var A = {
+    human: {
+      label: "Human",
+      given: ["Bren", "Tamsin", "Aldric", "Maren", "Cole", "Isolde", "Wat", "Hester", "Rowan", "Edda", "Oswin", "Lark", "Garrick", "Sabine", "Tobin", "Elspeth", "Corwin", "Nell", "Jory", "Annick", "Bastian", "Mirela", "Hob", "Celestine", "Radley", "Wynne", "Piers", "Odile", "Fenn", "Ysolde"],
+      family: function (r) { return r() < 0.5 ? pick(r, ["Miller", "Thatcher", "Vane", "Cooper", "Ashdown", "Wainwright", "Fletcher", "Holloway", "Crane", "Marsh", "Dyer", "Sallow"]) : "of " + pick(r, ["Harrowford", "Elmbridge", "Saltmere", "Coldwater", "Ravensby", "Thornfield", "Gullhaven", "Brackenmoor"]); }
+    },
+    dwarf: {
+      label: "Dwarf",
+      given: function (r) { return pick(r, ["Dur", "Bra", "Thor", "Gru", "Hel", "Kor", "Bal", "Dag", "Mor", "Ros", "Tor", "Ul", "Ves", "Har"]) + pick(r, ["gan", "kka", "vek", "din", "gra", "rik", "unn", "dis", "bek", "na", "gar", "hild", "rum", "ka"]); },
+      family: function (r) { return pick(r, ["Iron", "Stone", "Coal", "Granite", "Copper", "Deep", "Anvil", "Flint", "Ember", "Gravel", "Silver", "Hammer"]) + pick(r, ["vein", "belly", "beard", "fist", "delve", "brow", "mantle", "shield", "forge", "keel", "hold", "song"]); }
+    },
+    halfling: {
+      label: "Halfling",
+      given: ["Pip", "Rosie", "Wendle", "Tansy", "Milo", "Posy", "Hobb", "Clover", "Bramwell", "Dilly", "Fennick", "Lottie", "Nob", "Primrose", "Tad", "Willa", "Barnaby", "Hazel", "Odo", "Marigold", "Perrin", "Sorrel", "Jem", "Bryony"],
+      family: function (r) { return pick(r, ["Tea", "Under", "Honey", "Apple", "Kettle", "Butter", "Thistle", "Hearth", "Bramble", "Puddle", "Copper", "Warm"]) + pick(r, ["leaf", "bough", "foot", "barrow", "dale", "wick", "bottom", "button", "hill", "cake", "brook", "pot"]); }
+    },
+    gnome: {
+      label: "Gnome",
+      given: function (r) { return pick(r, ["Fiz", "Nim", "Or", "Bim", "Quil", "Tock", "Zan", "Pell", "Wim", "Jink", "Lop", "Dob"]) + pick(r, ["zlewick", "ryn", "bletop", "wix", "abella", "kettle", "dimple", "sprocket", "willow", "nob", "ella", "pip"]); },
+      family: function (r) { return r() < 0.5 ? pick(r, ["Nimble", "Bright", "Ticktock", "Gearwhistle", "Puzzlebox", "Fernhat", "Sparkcap", "Tumblebolt", "Inkthumb", "Quickspring"]) : "“" + pick(r, ["Spoons", "Fidget", "Twice", "Patch", "Soot", "Button", "Whistle", "Moth"]) + "” " + pick(r, ["Gearwhistle", "Puzzlebox", "Fernhat", "Tumblebolt"]); }
+    },
+    orc: {
+      label: "Orc",
+      given: function (r) { return pick(r, ["Gru", "Vo", "Mhu", "Kra", "Dro", "Ush", "Bor", "Zug", "Har", "Og", "Thu", "Ska"]) + pick(r, ["sk", "la", "rren", "gha", "kk", "ma", "nak", "ra", "gat", "rok", "sha", "dum"]); },
+      family: function (r) { return pick(r, ["Bridge", "Wolf", "Oath", "Stone", "Storm", "Skull", "Gate", "Bone", "Iron", "River", "Fire", "Hill"]) + pick(r, ["breaker", "keeper", "caller", "splitter", "walker", "biter", "taker", "singer", "warden", "runner"]); }
+    }
+  };
+  var ROLE = ["A ferry pilot", "A tax collector", "A village midwife", "A caravan guard", "A brewer", "A temple gardener", "A pit fighter", "A rope maker", "A cheese merchant", "A bridge toll keeper", "A failed wizard's apprentice", "A shepherd", "A jailer", "A mapmaker", "A locksmith", "A wandering tinker", "A town crier", "A beekeeper", "A sellsword", "A lamplighter", "A fishwife", "A blacksmith", "A herbalist", "A retired adventurer", "A stable hand"];
+  var HOOK = [
+    "who owes money to the wrong guild.",
+    "who saw something on the north road last night and won't say what.",
+    "who is secretly the heir to a ruined noble house.",
+    "who collects teeth, and is polite about asking.",
+    "who keeps a letter they have never had the nerve to send.",
+    "who wants the party to carry a sealed box, no questions asked.",
+    "who lies about small things and never about big ones.",
+    "who is sure their neighbor is a shapechanger.",
+    "who once met a dragon and now sells tickets to the story.",
+    "who is the only witness to a murder the town calls an accident.",
+    "who is saving every coin to buy back a family sword.",
+    "who talks to their goat as if it can answer.",
+    "who is quietly in love with a rival's sibling.",
+    "who knows a back way into the castle.",
+    "who has been banned from three taverns for cheating at cards.",
+    "who will trade a secret for a good song.",
+    "who is hiding a deserter in the cellar.",
+    "who swears a ghost moved into the attic and pays rent.",
+    "who is training to fight the person who wronged them.",
+    "who remembers the party from a time they don't.",
+    "who is the worst liar in the village and knows it.",
+    "who carries a map with one place burned out of it.",
+    "who sends a letter to an unknown address every full moon.",
+    "who is stealing from their employer to feed an orphanage.",
+    "who wants to join the party and will not take no for an answer."
+  ];
+  // Avoid accidental matches with names from well-known published settings and fiction.
+  var BLOCK = /^(thrain|thorin|gimli|bruenor|merric|bilbo|frodo|drizzt|gromph|grog|vex|scanlan|pike|tordek|garret|lidda|jozan)$/i;
+
+  function nameFor(r, key) {
+    var a = A[key];
+    for (var i = 0; i < 10; i++) {
+      var g = typeof a.given === "function" ? a.given(r) : pick(r, a.given);
+      g = g.replace(/(.)\1\1/g, "$1$1");
+      if (!BLOCK.test(g)) return cap(g) + " " + a.family(r);
+    }
+    return "Bren Marsh";
+  }
+  function makeList(seed) {
+    var r = mulberry32(seed), roles = ROLE.slice(), hooks = HOOK.slice();
+    var keys = ["human", "human", "dwarf", "dwarf", "halfling", "halfling", "gnome", "gnome", "orc", "orc"], order = [], list = [];
+    while (keys.length) order.push(take(r, keys));
+    for (var i = 0; i < order.length; i++) {
+      list.push({ full: nameFor(r, order[i]), kind: A[order[i]].label, hook: take(r, roles) + " " + take(r, hooks) });
+    }
+    return list;
+  }
+
+  var listEl = document.getElementById("names");
+  var seedLine = document.getElementById("seed-line");
+  var statusEl = document.getElementById("status");
+  var current = { seed: 0, list: [] };
+
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function render(seed) {
+    current = { seed: seed, list: makeList(seed) };
+    listEl.innerHTML = current.list.map(function (e) {
+      return '<li><span class="nm">' + esc(e.full) + '</span>, <span class="ep">' + esc(e.kind.toLowerCase()) + '</span>' +
+        '<span class="hook">' + esc(e.hook) + '</span></li>';
+    }).join("");
+    seedLine.textContent = "Seed " + seed + ". This link always shows these ten names.";
+  }
+  function link() { return location.origin + location.pathname + "#c=" + current.seed; }
+  function asText() {
+    return "Fantasy names (Hearthroll, seed " + current.seed + ")\n" + current.list.map(function (e, i) {
+      return (i + 1) + ". " + e.full + " (" + e.kind.toLowerCase() + ") - " + e.hook;
+    }).join("\n") + "\n" + link();
+  }
+  function seedFromHash() {
+    var m = /^#c=(\d+)$/.exec(location.hash);
+    return m ? (parseInt(m[1], 10) >>> 0) : null;
+  }
+  function setHash(seed) {
+    if (history.replaceState) history.replaceState(null, "", "#c=" + seed); else location.hash = "c=" + seed;
+  }
+  function flash(msg) { statusEl.textContent = msg; setTimeout(function () { statusEl.textContent = ""; }, 2000); }
+  function copy(text, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { flash(msg); }, function () { flash("Copy failed. Select and copy by hand."); });
+    } else { flash("Copy is not available in this browser."); }
+  }
+
+  document.getElementById("reroll").addEventListener("click", function () { var s = newSeed(); setHash(s); render(s); });
+  document.getElementById("copy-link").addEventListener("click", function () { copy(link(), "Link copied."); });
+  document.getElementById("copy-text").addEventListener("click", function () { copy(asText(), "Names copied."); });
+  window.addEventListener("hashchange", function () { var s = seedFromHash(); if (s !== null) render(s); });
+
+  var start = seedFromHash();
+  if (start === null) { start = newSeed(); setHash(start); }
+  render(start);
+  window.HR_FANTASY = { makeList: makeList };
+})();
+</script>
+</body>
+</html>
